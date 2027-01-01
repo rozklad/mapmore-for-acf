@@ -1,14 +1,4 @@
-<phpunit
-	bootstrap="vendor/autoload.php"
-	backupGlobals="false"
-	colors="true"
-	convertErrorsToExceptions="true"
-	convertNoticesToExceptions="true"
-	convertWarningsToExceptions="true"
-	>
-	<testsuites>
-		<testsuite name="unit">
-			<directory>./tests/Unit</directory>
-		</testsuite>
-	</testsuites>
+<?xml version="1.0"?>
+<phpunit bootstrap="tests/bootstrap-unit.php" colors="true" cacheResultFile=".cache/phpunit-unit" failOnWarning="true" failOnRisky="true">
+	<testsuites><testsuite name="unit"><directory>tests/Unit</directory></testsuite></testsuites>
 </phpunit>

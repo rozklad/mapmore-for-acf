@@ -1,22 +1,30 @@
 {
-  "name": "rozklad/acf-field-type-mapmore",
-  "version": "0.4.0",
-  "main": "index.js",
-  "author": "rozklad <jan.rozklad@gmail.com>",
-  "license": "GPL-2.0",
+  "name": "mapmore-for-acf",
+  "version": "1.0.0",
   "private": true,
-  "workspaces": [
-    "pages",
-    "components"
-  ],
-  "wp-env": {
-    "plugin-dir": "acf-field-type-mapmore",
-    "plugin-name": "ACF Field Type MapMore",
-    "welcome-logo": [
-      "ACF field type map more"
-    ]
+  "description": "Map field type for Advanced Custom Fields and Secure Custom Fields.",
+  "license": "GPL-2.0-or-later",
+  "engines": {
+    "node": ">=22.13.0"
   },
-  "dependencies": {
-    "@wordpress/env": "@latest"
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@wordpress/env": "^12.4.1",
+    "esbuild": "0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "leaflet": "1.9.4",
+    "terra-draw": "1.42.1",
+    "terra-draw-google-maps-adapter": "1.7.0",
+    "terra-draw-leaflet-adapter": "1.4.1"
+  },
+  "scripts": {
+    "env": "node scripts/env.mjs",
+    "vendor": "node scripts/vendor.mjs",
+    "lint": "eslint .",
+    "test": "node --test tests/js/*.test.mjs",
+    "test:e2e": "playwright test",
+    "test:google": "GOOGLE_MAPS_KEY=${GOOGLE_MAPS_KEY:-$(security find-generic-password -s mapmore-google-maps-key -w)} playwright test google"
   }
 }

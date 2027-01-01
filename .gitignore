@@ -1,4 +1,4 @@
-# OS 
+# OS
 .DS_Store
 .DS_Store?
 ._*
@@ -124,7 +124,13 @@ dist
 .yarn/install-state.gz
 .pnp.*
 
-vendor
+/vendor/
 wordpress
 build
 .phpunit.result.cache
+
+.cache/
+.wp-env/
+dist/
+test-results/
+playwright-report/

@@ -1,0 +1,16 @@
+parameters:
+	level: 6
+	tmpDir: .cache/phpstan
+	paths:
+		- mapmore-for-acf.php
+		- src
+	treatPhpDocTypesAsCertain: false
+	scanFiles:
+		- vendor/php-stubs/acf-pro-stubs/acf-pro-stubs.php
+	ignoreErrors:
+		# Field arrays have no fixed shape in ACF.
+		- identifier: missingType.iterableValue
+		# ACF documents acf_get_setting() as returning nothing.
+		-
+			identifier: function.void
+			path: src/MapField.php

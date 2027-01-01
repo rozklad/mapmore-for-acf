@@ -1,0 +1,48 @@
+.mapmore-for-acf__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-bottom: 8px;
+}
+
+.mapmore-for-acf__toolbar .mapmore-for-acf__button {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.mapmore-for-acf__button[aria-pressed="true"],
+.mapmore-for-acf__button[aria-pressed="true"]:hover,
+.mapmore-for-acf__button[aria-pressed="true"]:focus {
+	border-color: #2c3338;
+	background: #2c3338;
+	color: #fff;
+}
+
+.mapmore-for-acf__button[data-action="remove"] {
+	margin-left: auto;
+}
+
+/* Keeps the layers of the map below the menus and modals of the admin. */
+.mapmore-for-acf__map {
+	position: relative;
+	z-index: 0;
+	border: 1px solid #8c8f94;
+	background: #f0f0f1;
+}
+
+/* wp-admin limits the size of images and styles links globally. */
+.mapmore-for-acf__map img {
+	max-width: none;
+}
+
+.mapmore-for-acf__help {
+	min-height: 1.5em;
+	margin: 6px 0 0;
+	color: #646970;
+}
+
+.mapmore-for-acf__help.is-problem,
+.mapmore-for-acf-warning {
+	color: #b32d2e;
+}
