@@ -1,5 +1,6 @@
 === Advanced Custom Fields: MapMore Field ===
 Contributors: Sanatorium
+Donate link: https://buymeacoffee.com/rozklad
 Tags: map, advanced, google
 Requires at least: 3.5
 Tested up to: 3.8.1

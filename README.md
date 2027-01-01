@@ -146,6 +146,10 @@ composer:test:wordpress
 
 
 
+### Support
+
+The plugin is free. If it saved you some work, you can [buy me a coffee](https://buymeacoffee.com/rozklad).
+
 ### Changelog
 Please see `readme.txt` for changelog
 ### Credits
