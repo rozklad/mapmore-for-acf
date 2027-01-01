@@ -37,6 +37,24 @@ npm run env -- run -- cli --env-cwd=wp-content/plugins/mapmore-for-acf vendor/bi
 WP_URL=$(npm run -s env -- url) npm run test:e2e
 ```
 
+### Google Maps test
+
+Needs a real key with the Maps JavaScript API, so it does not run in CI. Run it after every change of `assets/js/editor.js` or of the map libraries. The key must allow the address of the test site, e.g. `http://localhost:9427`.
+
+On macOS, copy the key and save it to the Keychain once:
+
+```bash
+security add-generic-password -U -a "$USER" -s mapmore-google-maps-key -w "$(pbpaste | tr -d '[:space:]')"
+```
+
+Then, with a test site running:
+
+```bash
+WP_URL=$(npm run -s env -- url) npm run test:google
+```
+
+Elsewhere, set the `GOOGLE_MAPS_KEY` variable instead. Never commit the key.
+
 ### Map libraries
 
 `assets/vendor` is built from the npm packages `leaflet`, `terra-draw` and its two adapters.

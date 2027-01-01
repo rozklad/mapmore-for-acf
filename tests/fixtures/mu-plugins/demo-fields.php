@@ -115,5 +115,29 @@ add_action(
 				),
 			)
 		);
+
+		// The browser tests replace this placeholder with a real key.
+		if ( is_admin() ) {
+			acf_update_setting( 'mapmore_google_api_key', 'placeholder' );
+		}
+		acf_add_local_field_group(
+			array(
+				'key'        => 'group_map_google',
+				'title'      => 'Google Maps demo',
+				'menu_order' => 1,
+				'location'   => array( $locations[1] ),
+				'fields'     => array(
+					$map( 'google_one', 'Google', array( 'map_provider' => 'google' ) ),
+					$map(
+						'google_many',
+						'Google, multiple shapes',
+						array(
+							'map_provider' => 'google',
+							'multiple'     => 1,
+						)
+					),
+				),
+			)
+		);
 	}
 );

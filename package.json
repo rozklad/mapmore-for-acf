@@ -24,6 +24,7 @@
     "vendor": "node scripts/vendor.mjs",
     "lint": "eslint .",
     "test": "node --test tests/js/*.test.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:google": "GOOGLE_MAPS_KEY=${GOOGLE_MAPS_KEY:-$(security find-generic-password -s mapmore-google-maps-key -w)} playwright test google"
   }
 }
