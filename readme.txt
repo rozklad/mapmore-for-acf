@@ -120,6 +120,11 @@ Such shapes cannot be drawn or edited. If you already have one, it is kept uncha
 
 On [GitHub](https://github.com/rozklad/mapmore-for-acf). The file `assets/vendor/maps.js` is built from [Leaflet](https://github.com/Leaflet/Leaflet) and [Terra Draw](https://github.com/JamesLMilner/terra-draw) by `npm run vendor`.
 
+== Screenshots ==
+
+1. Several shapes in one field. The selected circle can be moved or resized.
+2. Field settings.
+
 == Changelog ==
 
 = 1.0.0 =
