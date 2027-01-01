@@ -103,6 +103,14 @@
 			gestureHandling: 'cooperative',
 			restriction: { latLngBounds: WORLD },
 		} );
+		// The adapter needs the elements that Google adds later, and a map that knows its size.
+		await new Promise( ( resolve, reject ) => {
+			const timer = setTimeout( () => reject( new Error( 'Google Maps did not start' ) ), 15000 );
+			google.maps.event.addListenerOnce( map, 'idle', () => {
+				clearTimeout( timer );
+				resolve();
+			} );
+		} );
 		return {
 			adapter: new TerraDrawGoogleMapsAdapter( { lib: google.maps, map } ),
 			fit( bounds ) {
