@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: composer install --no-progress
+      - run: npm ci
+      - run: composer lint
+      - run: composer analyse
+      - run: npm run lint
+      - run: npm test
+
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: composer install --no-progress
+      - run: composer test
+
+  wordpress:
+    name: WP ${{ matrix.wp }}, PHP ${{ matrix.php }}, ${{ matrix.acf }}
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.wp == 'nightly' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { wp: '6.2', php: '7.4', acf: acf, e2e: true }
+          - { wp: '6.2', php: '7.4', acf: scf }
+          - { wp: '6.8', php: '8.2', acf: acf }
+          - { wp: '6.8', php: '8.2', acf: scf }
+          - { wp: '7.1', php: '8.3', acf: acf }
+          - { wp: '7.1', php: '8.3', acf: scf }
+          - { wp: '7.2', php: '8.5', acf: acf }
+          - { wp: '7.2', php: '8.5', acf: scf, e2e: true, graphql: '--graphql' }
+          - { wp: nightly, php: '8.5', acf: scf }
+    env:
+      ENV_OPTIONS: --wp=${{ matrix.wp }} --php=${{ matrix.php }} --acf=${{ matrix.acf }} ${{ matrix.graphql }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: composer install --no-progress
+      - run: npm ci
+      - run: node scripts/env.mjs start $ENV_OPTIONS
+      - run: node scripts/env.mjs run $ENV_OPTIONS -- cli --env-cwd=wp-content/plugins/mapmore-for-acf vendor/bin/phpunit -c phpunit-integration.xml
+      - if: matrix.e2e
+        run: |
+          npx playwright install --with-deps chromium
+          WP_URL=$(node scripts/env.mjs url $ENV_OPTIONS) npx playwright test
+      - if: failure() && matrix.e2e
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-${{ matrix.wp }}
+          path: playwright-report
+
+  plugin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/build.sh
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: dist/mapmore-for-acf

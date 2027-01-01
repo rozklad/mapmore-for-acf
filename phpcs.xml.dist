@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<ruleset name="MapMore for ACF">
+	<file>mapmore-for-acf.php</file>
+	<file>src</file>
+	<file>tests</file>
+	<arg name="extensions" value="php"/>
+	<arg name="parallel" value="8"/>
+	<arg name="cache" value=".cache/phpcs.json"/>
+	<arg value="ps"/>
+
+	<config name="minimum_wp_version" value="6.2"/>
+	<config name="testVersion" value="7.4-"/>
+
+	<rule ref="WordPress">
+		<!-- PSR-4 file names. -->
+		<exclude name="WordPress.Files.FileName"/>
+		<exclude name="Squiz.Commenting.LongConditionClosingComment"/>
+	</rule>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="mapmore-for-acf"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="MapMoreForAcf"/>
+				<element value="mapmore_for_acf"/>
+			</property>
+		</properties>
+	</rule>
+	<!-- Signatures are given by ACF. -->
+	<rule ref="Generic.CodeAnalysis.UnusedFunctionParameter">
+		<exclude-pattern>src/*</exclude-pattern>
+	</rule>
+	<rule ref="Generic.Commenting">
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.Commenting">
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions">
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+</ruleset>
